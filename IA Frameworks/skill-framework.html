@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Framework</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #f5f0e8;
+    font-family: 'Caveat', cursive;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fdfaf4;
+    border: 3px solid #1a1a1a;
+    border-radius: 4px;
+    padding: 50px 60px;
+    box-shadow: 8px 8px 0 #1a1a1a;
+    position: relative;
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: repeating-linear-gradient(
+      transparent, transparent 31px, rgba(180,200,230,0.15) 31px, rgba(180,200,230,0.15) 32px
+    );
+    pointer-events: none;
+    border-radius: 2px;
+  }
+
+  .title-block {
+    text-align: center;
+    margin-bottom: 10px;
+    position: relative;
+  }
+
+  .subtitle-label {
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #888;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 48px;
+    color: #1a1a1a;
+    line-height: 1.1;
+  }
+
+  h1 span { color: #e05a2b; }
+
+  .underline-red {
+    display: block;
+    width: 220px;
+    height: 6px;
+    background: #e05a2b;
+    margin: 12px auto 0;
+    border-radius: 2px;
+    transform: rotate(-0.5deg);
+  }
+
+  .tagline {
+    text-align: center;
+    font-size: 19px;
+    color: #555;
+    margin: 16px 0 44px;
+    font-weight: 600;
+  }
+
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .step-row {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+    position: relative;
+  }
+
+  .step-number {
+    width: 52px;
+    min-width: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .num-circle {
+    width: 52px;
+    height: 52px;
+    border: 3px solid #1a1a1a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 22px;
+    color: #1a1a1a;
+    background: #fdfaf4;
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+
+  .step-line {
+    width: 3px;
+    flex: 1;
+    background: repeating-linear-gradient(
+      to bottom,
+      #1a1a1a 0px, #1a1a1a 8px,
+      transparent 8px, transparent 14px
+    );
+    margin: 4px auto;
+  }
+
+  .step-box {
+    flex: 1;
+    border: 3px solid #1a1a1a;
+    border-radius: 6px;
+    padding: 16px 22px;
+    margin-bottom: 24px;
+    background: #fdfaf4;
+    position: relative;
+    transform: rotate(0.2deg);
+  }
+
+  .step-box:nth-child(odd) { transform: rotate(-0.3deg); }
+
+  .step-title {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 22px;
+    color: #1a1a1a;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .step-desc {
+    font-size: 17px;
+    color: #333;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  .step-tag {
+    display: inline-block;
+    background: #1a1a1a;
+    color: #fdfaf4;
+    font-size: 13px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-top: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .step-box.highlight-orange {
+    background: #fff3e0;
+    border-color: #e05a2b;
+  }
+  .step-box.highlight-orange .step-title { color: #e05a2b; }
+
+  /* Layers */
+  .layers {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .layer-pill {
+    border: 2px solid #1a1a1a;
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    background: #fdfaf4;
+  }
+
+  .layer-arrow { font-size: 16px; color: #888; }
+
+  /* Mini list */
+  .mini-list { margin-top: 8px; list-style: none; }
+  .mini-list li {
+    font-size: 16px;
+    color: #444;
+    font-weight: 600;
+    padding: 2px 0;
+  }
+  .mini-list li::before { content: '→ '; color: #e05a2b; font-weight: 700; }
+
+  /* Fork */
+  .fork-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 14px;
+  }
+
+  .fork-card {
+    border: 3px solid #1a1a1a;
+    border-radius: 6px;
+    padding: 18px;
+    text-align: center;
+    background: #fdfaf4;
+  }
+
+  .fork-card:first-child { transform: rotate(-0.4deg); }
+  .fork-card:last-child { transform: rotate(0.4deg); }
+
+  .fork-icon { font-size: 32px; display: block; margin-bottom: 6px; }
+
+  .fork-card-title {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 17px;
+    color: #1a1a1a;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .fork-card-desc { font-size: 14px; color: #555; font-weight: 600; line-height: 1.5; }
+
+  .fork-card.card-a { background: #e8f4ff; border-color: #2563eb; }
+  .fork-card.card-a .fork-card-title { color: #2563eb; }
+
+  .fork-card.card-b { background: #edfff4; border-color: #16a34a; }
+  .fork-card.card-b .fork-card-title { color: #16a34a; }
+
+  /* ── STEP 3 mic drawing ── */
+  .step3-inner {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .step3-content { flex: 1; }
+
+  .mic-drawing {
+    flex-shrink: 0;
+    width: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .mic-drawing svg { overflow: visible; }
+
+  .mic-hint {
+    font-size: 12px;
+    color: #e05a2b;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.3;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── STEP 6 test block ── */
+  .test-block {
+    margin-top: 14px;
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .test-card {
+    flex: 1;
+    border: 3px solid #1a1a1a;
+    border-radius: 6px;
+    padding: 14px 16px;
+    text-align: center;
+    position: relative;
+  }
+
+  .test-card.pass { background: #edfff4; border-color: #16a34a; transform: rotate(-0.3deg); }
+  .test-card.fail { background: #fff0f0; border-color: #dc2626; transform: rotate(0.3deg); }
+
+  .test-card-title {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 18px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .test-card.pass .test-card-title { color: #16a34a; }
+  .test-card.fail .test-card-title { color: #dc2626; }
+
+  .test-card-desc { font-size: 14px; color: #444; font-weight: 600; line-height: 1.4; }
+
+  .test-divider {
+    display: flex;
+    align-items: center;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 18px;
+    color: #aaa;
+    flex-shrink: 0;
+    padding: 0 4px;
+  }
+
+  /* Loop arrow back to step 2 */
+  .loop-arrow-wrap {
+    position: relative;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .loop-arrow-label {
+    font-size: 14px;
+    color: #dc2626;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .loop-svg-wrap {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+
+  /* The big loop arrow — positioned relative to .flow */
+  .fail-loop {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+    justify-content: flex-end;
+  }
+
+  .fail-loop-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: #dc2626;
+  }
+
+  .fail-loop svg { flex-shrink: 0; }
+
+  /* Footer */
+  .footer-note {
+    margin-top: 36px;
+    text-align: center;
+    font-size: 16px;
+    color: #999;
+    font-weight: 600;
+    border-top: 2px dashed #ddd;
+    padding-top: 20px;
+  }
+
+  /* Outer loop arrow — positioned absolutely on the right side of the whole flow */
+  .flow-wrapper {
+    position: relative;
+  }
+
+  .back-arrow {
+    position: absolute;
+    right: -54px;
+    top: 0;
+    bottom: 0;
+    width: 50px;
+    pointer-events: none;
+  }
+
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- TITLE -->
+  <div class="title-block">
+    <span class="subtitle-label">El Sistema de</span>
+    <h1>Skill <span>Framework</span></h1>
+    <span class="underline-red"></span>
+  </div>
+  <p class="tagline">Cómo convertir cualquier tarea repetitiva en una skill que trabaja por ti</p>
+
+  <div class="flow-wrapper">
+  <div class="flow">
+
+    <!-- STEP 1 -->
+    <div class="step-row">
+      <div class="step-number">
+        <div class="num-circle">1</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-box">
+        <span class="step-title">🎯 Elige la tarea</span>
+        <span class="step-desc">¿Qué haces repetidamente que te roba tiempo?<br>Una sola tarea. Concreta. Con un resultado claro.</span>
+        <span class="step-tag">⏱ 2 min</span>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-row" id="step2">
+      <div class="step-number">
+        <div class="num-circle" style="background:#fffbe6; border-color:#f59e0b;">2</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-box" style="border-color:#f59e0b; background:#fffbe6;">
+        <span class="step-title" style="color:#b45309;">🧠 Descompón en capas</span>
+        <span class="step-desc">Tú solo, en papel. Antes de abrir Claude.</span>
+        <div class="layers">
+          <div class="layer-pill">📥 ¿Qué entra?</div>
+          <span class="layer-arrow">→</span>
+          <div class="layer-pill">⚙️ ¿Qué pasos?</div>
+          <span class="layer-arrow">→</span>
+          <div class="layer-pill">📤 ¿Qué sale?</div>
+        </div>
+        <div class="layers" style="margin-top:6px">
+          <div class="layer-pill">🔗 ¿Qué herramientas? (Notion, Slack, Airtable…)</div>
+        </div>
+        <span class="step-tag" style="background:#b45309;">⏱ 5 min</span>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-row">
+      <div class="step-number">
+        <div class="num-circle">3</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-box highlight-orange">
+        <span class="step-title">Briefing a Claude</span>
+        <div class="step3-inner">
+          <div class="step3-content">
+            <span class="step-desc">Le pasas el desglose — por texto o por audio.</span>
+            <ul class="mini-list">
+              <li>Accesos y credenciales necesarios</li>
+              <li>Qué hacer si algo falla</li>
+              <li>Nombre de la skill</li>
+            </ul>
+            <span class="step-tag" style="background:#e05a2b;">🤖 Claude pregunta lo que necesita</span>
+          </div>
+          <!-- Hand-drawn mic person -->
+          <div class="mic-drawing">
+            <svg width="80" height="90" viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Head -->
+              <ellipse cx="40" cy="12" rx="11" ry="12" stroke="#1a1a1a" stroke-width="2.5" fill="#fdfaf4"/>
+              <!-- Body -->
+              <line x1="40" y1="24" x2="40" y2="54" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Arms raised -->
+              <line x1="40" y1="32" x2="18" y2="28" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="40" y1="32" x2="63" y2="26" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Legs -->
+              <line x1="40" y1="54" x2="28" y2="72" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="40" y1="54" x2="52" y2="72" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Mic in right hand -->
+              <rect x="56" y="14" width="12" height="18" rx="6" stroke="#e05a2b" stroke-width="2.5" fill="#fff3e0"/>
+              <!-- Mic stand line -->
+              <line x1="62" y1="32" x2="62" y2="40" stroke="#e05a2b" stroke-width="2" stroke-linecap="round"/>
+              <!-- Mic base -->
+              <line x1="56" y1="40" x2="68" y2="40" stroke="#e05a2b" stroke-width="2" stroke-linecap="round"/>
+              <!-- Sound waves -->
+              <path d="M72 18 Q76 23 72 28" stroke="#e05a2b" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M75 15 Q81 23 75 31" stroke="#e05a2b" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+            </svg>
+            <span class="mic-hint">Puedes hablar<br>en vez de escribir</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step-row">
+      <div class="step-number">
+        <div class="num-circle">4</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-box">
+        <span class="step-title">📄 Construye la Skill</span>
+        <span class="step-desc">Claude genera el archivo <strong>SKILL.md</strong> con nombre, pasos y herramientas.<br>Se guarda lista para usar.</span>
+        <span class="step-tag">Output: SKILL.md</span>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step-row">
+      <div class="step-number">
+        <div class="num-circle">5</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-box" style="padding-bottom: 20px;">
+        <span class="step-title">⚡ Decide cómo se ejecuta</span>
+        <span class="step-desc">¿Quién la activa?</span>
+        <div class="fork-grid">
+          <div class="fork-card card-a">
+            <span class="fork-icon">🙋</span>
+            <span class="fork-card-title">Tú la triggeras</span>
+            <span class="fork-card-desc">Skill suelta en Cowork.<br>La llamas cuando quieras con lenguaje natural.</span>
+          </div>
+          <div class="fork-card card-b">
+            <span class="fork-icon">🤖</span>
+            <span class="fork-card-title">Se ejecuta sola</span>
+            <span class="fork-card-desc">Skill en Proyecto Cowork.<br>Programada a una hora. Sin que toques nada.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="step-row">
+      <div class="step-number">
+        <div class="num-circle">6</div>
+      </div>
+      <div class="step-box" style="margin-bottom:0">
+        <span class="step-title">🧪 Testea</span>
+        <span class="step-desc">Primera ejecución con datos reales.</span>
+        <div class="test-block">
+          <div class="test-card pass">
+            <span class="test-card-title">✅ Funciona</span>
+            <span class="test-card-desc">¡Buen trabajo!<br>Skill en producción.</span>
+          </div>
+          <div class="test-divider">o</div>
+          <div class="test-card fail">
+            <span class="test-card-title">❌ Algo falla</span>
+            <span class="test-card-desc">Sin problema.<br>Vuelve al paso 2.</span>
+            <!-- Loop arrow -->
+            <div style="margin-top:10px; display:flex; justify-content:center;">
+              <svg width="100" height="36" viewBox="0 0 100 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Curved arrow pointing left+up toward step 2 -->
+                <path d="M90 6 C90 6 50 6 20 6 C10 6 6 12 6 20 C6 28 14 32 22 30"
+                  stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" fill="none" stroke-dasharray="5 3"/>
+                <!-- Arrowhead pointing up-left -->
+                <polyline points="14,22 22,30 30,22" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <!-- Label -->
+                <text x="34" y="20" font-family="Caveat, cursive" font-size="13" font-weight="700" fill="#dc2626">↩ vuelve al paso 2</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /flow -->
+  </div><!-- /flow-wrapper -->
+
+  <div class="footer-note">
+    Cada skill que construyes = tiempo que recuperas para siempre 🔁
+  </div>
+
+</div>
+</body>
+</html>

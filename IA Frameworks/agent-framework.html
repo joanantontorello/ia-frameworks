@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Framework</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #f5f0e8;
+    font-family: 'Caveat', cursive;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fdfaf4;
+    border: 3px solid #1a1a1a;
+    border-radius: 4px;
+    padding: 50px 60px;
+    box-shadow: 8px 8px 0 #1a1a1a;
+    position: relative;
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: repeating-linear-gradient(
+      transparent, transparent 31px, rgba(180,200,230,0.15) 31px, rgba(180,200,230,0.15) 32px
+    );
+    pointer-events: none;
+    border-radius: 2px;
+  }
+
+  /* TITLE */
+  .title-block { text-align: center; margin-bottom: 10px; }
+
+  .subtitle-label {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #888;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 48px;
+    color: #1a1a1a;
+    line-height: 1.1;
+  }
+
+  h1 span { color: #6d28d9; }
+
+  .underline-purple {
+    display: block;
+    width: 240px;
+    height: 6px;
+    background: #6d28d9;
+    margin: 12px auto 0;
+    border-radius: 2px;
+    transform: rotate(-0.5deg);
+  }
+
+  .tagline {
+    text-align: center;
+    font-size: 19px;
+    color: #555;
+    margin: 16px 0 44px;
+    font-weight: 600;
+  }
+
+  /* FLOW */
+  .flow { display: flex; flex-direction: column; }
+
+  .step-row {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .step-number {
+    width: 52px;
+    min-width: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .num-circle {
+    width: 52px;
+    height: 52px;
+    border: 3px solid #1a1a1a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 22px;
+    color: #1a1a1a;
+    background: #fdfaf4;
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+  }
+
+  .step-line {
+    width: 3px;
+    flex: 1;
+    background: repeating-linear-gradient(
+      to bottom,
+      #1a1a1a 0px, #1a1a1a 8px,
+      transparent 8px, transparent 14px
+    );
+    margin: 4px auto;
+  }
+
+  .step-box {
+    flex: 1;
+    border: 3px solid #1a1a1a;
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    background: #fdfaf4;
+    position: relative;
+  }
+
+  .step-box:nth-child(1) { transform: rotate(-0.2deg); }
+  .step-box:nth-child(2) { transform: rotate(0.2deg); }
+
+  .step-title {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 22px;
+    color: #1a1a1a;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .step-desc {
+    font-size: 17px;
+    color: #333;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  .step-tag {
+    display: inline-block;
+    background: #1a1a1a;
+    color: #fdfaf4;
+    font-size: 13px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-top: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* PURPLE highlight */
+  .highlight-purple {
+    background: #f5f3ff;
+    border-color: #6d28d9;
+  }
+  .highlight-purple .step-title { color: #6d28d9; }
+  .highlight-purple .step-tag { background: #6d28d9; }
+
+  /* SKILLS LIST inside step 2 */
+  .skills-visual {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .skill-chip {
+    border: 2.5px solid #1a1a1a;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    background: #fdfaf4;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transform: rotate(-0.5deg);
+  }
+
+  .skill-chip.new {
+    border-color: #e05a2b;
+    background: #fff3e0;
+    color: #e05a2b;
+  }
+
+  .skill-ref {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #e05a2b;
+    font-weight: 700;
+  }
+
+  /* PROJECT VISUAL — step 3 */
+  .project-visual {
+    margin-top: 14px;
+    border: 3px dashed #6d28d9;
+    border-radius: 8px;
+    padding: 16px 20px;
+    background: #faf8ff;
+    position: relative;
+  }
+
+  .project-label {
+    position: absolute;
+    top: -14px;
+    left: 16px;
+    background: #faf8ff;
+    padding: 0 8px;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 15px;
+    color: #6d28d9;
+    border: 2px solid #6d28d9;
+    border-radius: 4px;
+  }
+
+  .project-inner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .proj-system {
+    background: #6d28d9;
+    color: #fff;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .proj-plus {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 22px;
+    color: #aaa;
+  }
+
+  .proj-skill-chip {
+    border: 2.5px solid #6d28d9;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    background: #fdfaf4;
+    color: #6d28d9;
+  }
+
+  /* SCHEDULE STEP */
+  .schedule-visual {
+    display: flex;
+    gap: 16px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .schedule-card {
+    border: 2.5px solid #1a1a1a;
+    border-radius: 8px;
+    padding: 12px 16px;
+    text-align: center;
+    flex: 1;
+    min-width: 120px;
+    background: #fdfaf4;
+  }
+
+  .schedule-card-icon { font-size: 28px; display: block; }
+  .schedule-card-label {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 15px;
+    display: block;
+    margin-top: 4px;
+    color: #1a1a1a;
+  }
+  .schedule-card-sub {
+    font-size: 13px;
+    color: #666;
+    font-weight: 600;
+  }
+
+  /* TEST BLOCK */
+  .test-block {
+    display: flex;
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .test-card {
+    flex: 1;
+    border: 3px solid #1a1a1a;
+    border-radius: 6px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+
+  .test-card.pass { background: #edfff4; border-color: #16a34a; transform: rotate(-0.3deg); }
+  .test-card.fail { background: #fff0f0; border-color: #dc2626; transform: rotate(0.3deg); }
+
+  .test-card-title {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 18px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .test-card.pass .test-card-title { color: #16a34a; }
+  .test-card.fail .test-card-title { color: #dc2626; }
+
+  .test-card-desc { font-size: 14px; color: #444; font-weight: 600; line-height: 1.4; }
+
+  .test-divider {
+    display: flex;
+    align-items: center;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 18px;
+    color: #aaa;
+    flex-shrink: 0;
+  }
+
+  /* CONCEPT DIAGRAM — what is an agent */
+  .concept-box {
+    margin-bottom: 36px;
+    border: 3px solid #1a1a1a;
+    border-radius: 8px;
+    padding: 20px 24px;
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transform: rotate(-0.2deg);
+  }
+
+  .concept-box svg { flex-shrink: 0; }
+
+  .concept-text { color: #fdfaf4; }
+
+  .concept-title {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 20px;
+    display: block;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+
+  .concept-formula {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .formula-chip {
+    border: 2px solid #6d28d9;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #c4b5fd;
+    background: #2d1b69;
+  }
+
+  .formula-op {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 22px;
+    color: #aaa;
+  }
+
+  .formula-result {
+    border: 2px solid #6d28d9;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    background: #6d28d9;
+  }
+
+  /* Footer */
+  .footer-note {
+    margin-top: 36px;
+    text-align: center;
+    font-size: 16px;
+    color: #999;
+    font-weight: 600;
+    border-top: 2px dashed #ddd;
+    padding-top: 20px;
+  }
+
+  .mini-list { margin-top: 8px; list-style: none; }
+  .mini-list li { font-size: 16px; color: #444; font-weight: 600; padding: 2px 0; }
+  .mini-list li::before { content: '→ '; color: #6d28d9; font-weight: 700; }
+
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- TITLE -->
+  <div class="title-block">
+    <span class="subtitle-label">El Sistema de</span>
+    <h1>Agent <span>Framework</span></h1>
+    <span class="underline-purple"></span>
+  </div>
+  <p class="tagline">Cómo combinar skills para crear un agente que actúa solo</p>
+
+  <!-- CONCEPT FORMULA -->
+  <div class="concept-box">
+    <!-- Robot SVG -->
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Head -->
+      <rect x="16" y="8" width="32" height="22" rx="4" stroke="#c4b5fd" stroke-width="2.5" fill="#2d1b69"/>
+      <!-- Antenna -->
+      <line x1="32" y1="8" x2="32" y2="2" stroke="#c4b5fd" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="32" cy="2" r="2.5" fill="#6d28d9"/>
+      <!-- Eyes -->
+      <rect x="21" y="14" width="8" height="6" rx="2" fill="#6d28d9"/>
+      <rect x="35" y="14" width="8" height="6" rx="2" fill="#6d28d9"/>
+      <!-- Mouth -->
+      <path d="M24 25 Q32 29 40 25" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <!-- Body -->
+      <rect x="14" y="32" width="36" height="22" rx="4" stroke="#c4b5fd" stroke-width="2.5" fill="#2d1b69"/>
+      <!-- Chest buttons -->
+      <circle cx="24" cy="41" r="3" fill="#6d28d9"/>
+      <circle cx="32" cy="41" r="3" fill="#6d28d9"/>
+      <circle cx="40" cy="41" r="3" fill="#6d28d9"/>
+      <!-- Arms -->
+      <rect x="4" y="33" width="10" height="18" rx="4" stroke="#c4b5fd" stroke-width="2" fill="#2d1b69"/>
+      <rect x="50" y="33" width="10" height="18" rx="4" stroke="#c4b5fd" stroke-width="2" fill="#2d1b69"/>
+      <!-- Legs -->
+      <rect x="18" y="54" width="10" height="10" rx="3" stroke="#c4b5fd" stroke-width="2" fill="#2d1b69"/>
+      <rect x="36" y="54" width="10" height="10" rx="3" stroke="#c4b5fd" stroke-width="2" fill="#2d1b69"/>
+    </svg>
+    <div class="concept-text">
+      <span class="concept-title">¿Qué es un agente?</span>
+      <div class="concept-formula">
+        <span class="formula-chip">Proyecto Cowork</span>
+        <span class="formula-op">+</span>
+        <span class="formula-chip">Skill 1</span>
+        <span class="formula-op">+</span>
+        <span class="formula-chip">Skill 2…</span>
+        <span class="formula-op">+</span>
+        <span class="formula-chip">Horario</span>
+        <span class="formula-op">=</span>
+        <span class="formula-result">🤖 Agente</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOW -->
+  <div class="flow">
+
+    <!-- STEP 1 -->
+    <div class="step-row">
+      <div class="step-number">
+        <div class="num-circle">1</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-box">
+        <span class="step-title">🎯 Define el objetivo del agente</span>
+        <span class="step-desc">No una tarea. Un objetivo mayor que implica varias acciones.<br><em>"Cada mañana revisa incidencias, actualiza Notion y me avisa por Telegram."</em></span>
+        <span class="step-tag">⏱ 5 min</span>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-row">
+      <div class="step-number">
+        <div class="num-circle">2</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-box">
+        <span class="step-title">🧩 Lista las skills que necesita</span>
+        <span class="step-desc">Divide el objetivo en tareas discretas.<br>Cada tarea = una skill.</span>
+        <div class="skills-visual">
+          <div class="skill-chip">✅ incident-analyzer</div>
+          <div class="skill-chip">✅ telegram-notify</div>
+          <div class="skill-chip new">+ nueva skill</div>
+        </div>
+        <p class="skill-ref">↑ Si una skill no existe → créala con el <strong>Skill Framework</strong></p>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-row">
+      <div class="step-number">
+        <div class="num-circle">3</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-box highlight-purple">
+        <span class="step-title">🗂 Crea el Proyecto en Cowork</span>
+        <span class="step-desc">Dale nombre al agente. En el system prompt defines:<br></span>
+        <ul class="mini-list">
+          <li>Qué eres y qué objetivo tienes</li>
+          <li>En qué orden ejecutar las skills</li>
+          <li>Qué hacer si algo falla</li>
+        </ul>
+        <div class="project-visual">
+          <span class="project-label">Proyecto: Agente Operaciones</span>
+          <div class="project-inner">
+            <span class="proj-system">System Prompt</span>
+            <span class="proj-plus">+</span>
+            <span class="proj-skill-chip">skill-1.md</span>
+            <span class="proj-plus">+</span>
+            <span class="proj-skill-chip">skill-2.md</span>
+            <span class="proj-plus">+</span>
+            <span class="proj-skill-chip">skill-3.md</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step-row">
+      <div class="step-number">
+        <div class="num-circle">4</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-box">
+        <span class="step-title">⏰ Programa la ejecución</span>
+        <span class="step-desc">¿Cuándo actúa el agente?</span>
+        <div class="schedule-visual">
+          <div class="schedule-card">
+            <span class="schedule-card-icon">🌅</span>
+            <span class="schedule-card-label">Diario</span>
+            <span class="schedule-card-sub">Cada mañana a las 9h</span>
+          </div>
+          <div class="schedule-card">
+            <span class="schedule-card-icon">📅</span>
+            <span class="schedule-card-label">Semanal</span>
+            <span class="schedule-card-sub">Cada lunes a las 8h</span>
+          </div>
+          <div class="schedule-card">
+            <span class="schedule-card-icon">⚡</span>
+            <span class="schedule-card-label">Evento</span>
+            <span class="schedule-card-sub">Cuando tú lo triggeras</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step-row">
+      <div class="step-number">
+        <div class="num-circle">5</div>
+      </div>
+      <div class="step-box" style="margin-bottom:0">
+        <span class="step-title">🧪 Testea & activa</span>
+        <span class="step-desc">Ejecución manual primero. Luego activas el modo automático.</span>
+        <div class="test-block">
+          <div class="test-card pass">
+            <span class="test-card-title">✅ Funciona</span>
+            <span class="test-card-desc">Agente en producción.<br>Trabaja mientras tú duermes.</span>
+          </div>
+          <div class="test-divider">o</div>
+          <div class="test-card fail">
+            <span class="test-card-title">❌ Algo falla</span>
+            <span class="test-card-desc">Revisa la skill con problemas.<br>Vuelve al Skill Framework.</span>
+            <div style="margin-top:10px; display:flex; justify-content:center;">
+              <svg width="110" height="36" viewBox="0 0 110 36" fill="none">
+                <path d="M100 6 C100 6 55 6 22 6 C10 6 6 12 6 20 C6 28 14 32 22 30"
+                  stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" fill="none" stroke-dasharray="5 3"/>
+                <polyline points="14,22 22,30 30,22" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <text x="32" y="20" font-family="Caveat, cursive" font-size="13" font-weight="700" fill="#dc2626">↩ skill framework</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /flow -->
+
+  <div class="footer-note">
+    Un agente bien construido = un empleado digital que nunca olvida, nunca se cansa 🤖
+  </div>
+
+</div>
+</body>
+</html>

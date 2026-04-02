@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jerarquía Claude</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #f5f0e8;
+    font-family: 'Caveat', cursive;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    background: #fdfaf4;
+    border: 3px solid #1a1a1a;
+    border-radius: 4px;
+    padding: 50px 56px 56px;
+    box-shadow: 8px 8px 0 #1a1a1a;
+    position: relative;
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: repeating-linear-gradient(
+      transparent, transparent 31px, rgba(180,200,230,0.12) 31px, rgba(180,200,230,0.12) 32px
+    );
+    pointer-events: none;
+    border-radius: 2px;
+  }
+
+  /* TITLE */
+  .title-block { text-align: center; margin-bottom: 8px; }
+
+  .subtitle-label {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #888;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 44px;
+    color: #1a1a1a;
+    line-height: 1.1;
+  }
+
+  h1 span { color: #e05a2b; }
+
+  .underline-scribble {
+    display: block;
+    width: 300px;
+    height: 8px;
+    margin: 10px auto 0;
+    background: transparent;
+  }
+
+  .tagline {
+    text-align: center;
+    font-size: 18px;
+    color: #666;
+    margin: 14px 0 44px;
+    font-weight: 600;
+  }
+
+  /* LAYERS STACK */
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  /* Each layer */
+  .layer {
+    display: flex;
+    align-items: stretch;
+    position: relative;
+    margin-bottom: 0;
+  }
+
+  /* Left illustration column */
+  .layer-illo {
+    width: 110px;
+    min-width: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .layer-illo svg { filter: drop-shadow(1px 2px 0 rgba(0,0,0,0.1)); }
+
+  /* Connector line between layers */
+  .layer-connector {
+    position: absolute;
+    left: 54px;
+    bottom: -24px;
+    width: 3px;
+    height: 24px;
+    background: repeating-linear-gradient(
+      to bottom,
+      #1a1a1a 0px, #1a1a1a 6px,
+      transparent 6px, transparent 12px
+    );
+    z-index: 1;
+  }
+
+  /* Main content block */
+  .layer-content {
+    flex: 1;
+    border: 3px solid #1a1a1a;
+    border-radius: 8px;
+    padding: 18px 22px 18px 18px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  /* Bracket connecting illo to content */
+  .layer-bracket {
+    width: 20px;
+    min-width: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .layer-bracket::before {
+    content: '→';
+    font-size: 20px;
+    color: #aaa;
+    position: absolute;
+  }
+
+  /* Layer label badge */
+  .layer-badge {
+    position: absolute;
+    top: -14px;
+    left: 16px;
+    padding: 2px 12px;
+    border-radius: 20px;
+    border: 2.5px solid #1a1a1a;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .layer-title {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 22px;
+    display: block;
+    margin-bottom: 5px;
+    margin-top: 6px;
+  }
+
+  .layer-desc {
+    font-size: 16px;
+    color: #444;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .layer-note {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 14px;
+    color: #888;
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  /* ═══ LAYER THEMES ═══ */
+
+  /* Layer 1 — Base Model */
+  .l1 .layer-content { background: #1a1a1a; border-color: #1a1a1a; }
+  .l1 .layer-title { color: #fdfaf4; }
+  .l1 .layer-desc { color: #ccc; }
+  .l1 .layer-note { color: #888; }
+  .l1 .layer-badge { background: #e05a2b; color: #fff; border-color: #e05a2b; }
+
+  /* Layer 2 — Memoria */
+  .l2 .layer-content { background: #1e1b4b; border-color: #312e81; }
+  .l2 .layer-title { color: #c4b5fd; }
+  .l2 .layer-desc { color: #a5b4fc; }
+  .l2 .layer-note { color: #6366f1; }
+  .l2 .layer-badge { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+
+  /* Layer 3 — Instrucciones */
+  .l3 .layer-content { background: #0c1a2e; border-color: #1e40af; }
+  .l3 .layer-title { color: #93c5fd; }
+  .l3 .layer-desc { color: #7dd3fc; }
+  .l3 .layer-note { color: #3b82f6; }
+  .l3 .layer-badge { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+  /* Layer 4 — Skills */
+  .l4 .layer-content { background: #fff3e0; border-color: #e05a2b; }
+  .l4 .layer-title { color: #c2410c; }
+  .l4 .layer-desc { color: #78350f; }
+  .l4 .layer-note { color: #ea580c; }
+  .l4 .layer-badge { background: #e05a2b; color: #fff; border-color: #e05a2b; }
+
+  /* Layer 5 — Agente */
+  .l5 .layer-content { background: #f0fdf4; border-color: #16a34a; }
+  .l5 .layer-title { color: #15803d; }
+  .l5 .layer-desc { color: #166534; }
+  .l5 .layer-note { color: #16a34a; }
+  .l5 .layer-badge { background: #16a34a; color: #fff; border-color: #16a34a; }
+
+  /* Skills chips inside layer 4 */
+  .skill-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .skill-chip-sm {
+    border: 2px solid #c2410c;
+    border-radius: 5px;
+    padding: 3px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #fff;
+    color: #c2410c;
+    transform: rotate(-0.5deg);
+  }
+
+  /* Instruction chips */
+  .instr-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .instr-chip {
+    border: 2px solid #3b82f6;
+    border-radius: 5px;
+    padding: 3px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #1e3a5f;
+    color: #93c5fd;
+  }
+
+  /* Agent stack chips */
+  .agent-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .agent-chip {
+    border: 2px solid #16a34a;
+    border-radius: 5px;
+    padding: 3px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .agent-plus {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 18px;
+    color: #86efac;
+  }
+
+  /* Footer */
+  .footer-note {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 16px;
+    color: #999;
+    font-weight: 600;
+    border-top: 2px dashed #ddd;
+    padding-top: 20px;
+  }
+
+  /* Arrow label on left */
+  .stack-arrow {
+    position: absolute;
+    left: -44px;
+    top: 0;
+    bottom: 0;
+    width: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .stack-arrow-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #bbb;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: center;
+  }
+
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- TITLE -->
+  <div class="title-block">
+    <span class="subtitle-label">Cómo funciona por dentro</span>
+    <h1>La Jerarquía de <span>Claude</span></h1>
+    <!-- Hand-drawn underline SVG -->
+    <svg class="underline-scribble" viewBox="0 0 300 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 10 C40 4, 80 14, 120 8 C160 2, 200 14, 240 8 C260 5, 280 10, 296 8" stroke="#e05a2b" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    </svg>
+  </div>
+  <p class="tagline">De más profundo a más cercano a ti — de abajo arriba</p>
+
+  <!-- DIRECTION HINT -->
+  <div style="display:flex; align-items:center; gap:10px; margin-bottom:30px; justify-content:center;">
+    <svg width="180" height="24" viewBox="0 0 180 24" fill="none">
+      <line x1="4" y1="12" x2="172" y2="12" stroke="#ccc" stroke-width="2" stroke-dasharray="6 4"/>
+      <polyline points="160,4 172,12 160,20" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <text x="0" y="10" font-family="Caveat" font-size="13" font-weight="700" fill="#bbb">más profundo</text>
+    </svg>
+    <span style="font-size:14px; color:#bbb; font-weight:700; letter-spacing:1px;">↑ abajo es la base ↑</span>
+    <svg width="180" height="24" viewBox="0 0 180 24" fill="none">
+      <line x1="8" y1="12" x2="176" y2="12" stroke="#ccc" stroke-width="2" stroke-dasharray="6 4"/>
+      <polyline points="164,4 176,12 164,20" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <text x="90" y="10" font-family="Caveat" font-size="13" font-weight="700" fill="#bbb">más cercano a ti</text>
+    </svg>
+  </div>
+
+  <div class="stack">
+
+    <!-- ══════════════════ LAYER 5 — AGENTE ══════════════════ -->
+    <div class="layer l5">
+      <div class="layer-illo">
+        <!-- Robot + calendar -->
+        <svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Robot head -->
+          <rect x="24" y="4" width="42" height="28" rx="5" stroke="#16a34a" stroke-width="2.5" fill="#dcfce7"/>
+          <circle cx="34" cy="18" r="5" fill="#16a34a"/>
+          <circle cx="56" cy="18" r="5" fill="#16a34a"/>
+          <path d="M33 27 Q45 32 57 27" stroke="#16a34a" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <!-- Antenna -->
+          <line x1="45" y1="4" x2="45" y2="0" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="45" cy="0" r="2.5" fill="#16a34a"/>
+          <!-- Body -->
+          <rect x="26" y="34" width="38" height="28" rx="5" stroke="#16a34a" stroke-width="2.5" fill="#dcfce7"/>
+          <!-- Arms -->
+          <rect x="8" y="36" width="18" height="12" rx="5" stroke="#16a34a" stroke-width="2" fill="#dcfce7"/>
+          <rect x="64" y="36" width="18" height="12" rx="5" stroke="#16a34a" stroke-width="2" fill="#dcfce7"/>
+          <!-- Legs -->
+          <rect x="30" y="62" width="12" height="14" rx="4" stroke="#16a34a" stroke-width="2" fill="#dcfce7"/>
+          <rect x="48" y="62" width="12" height="14" rx="4" stroke="#16a34a" stroke-width="2" fill="#dcfce7"/>
+          <!-- Clock on body -->
+          <circle cx="45" cy="48" r="8" stroke="#16a34a" stroke-width="2" fill="#fff"/>
+          <line x1="45" y1="44" x2="45" y2="48" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="45" y1="48" x2="49" y2="50" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="layer-bracket"></div>
+      <div class="layer-content">
+        <div class="layer-badge">Capa 5 — Lo que tú usas</div>
+        <span class="layer-title">🤖 Agente</span>
+        <span class="layer-desc">Un Proyecto Cowork con varias skills + horario de ejecución.<br>Actúa solo. Tú no haces nada.</span>
+        <div class="agent-row">
+          <span class="agent-chip">Proyecto</span>
+          <span class="agent-plus">+</span>
+          <span class="agent-chip">skill-1</span>
+          <span class="agent-plus">+</span>
+          <span class="agent-chip">skill-2</span>
+          <span class="agent-plus">+</span>
+          <span class="agent-chip">⏰ horario</span>
+        </div>
+        <span class="layer-note">Ej: "Cada mañana revisa incidencias y avísame por Telegram"</span>
+      </div>
+      <div class="layer-connector"></div>
+    </div>
+
+    <!-- ══════════════════ LAYER 4 — SKILLS ══════════════════ -->
+    <div class="layer l4">
+      <div class="layer-illo">
+        <!-- Wrench + document -->
+        <svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Document -->
+          <rect x="20" y="10" width="40" height="52" rx="4" stroke="#c2410c" stroke-width="2.5" fill="#fff3e0"/>
+          <line x1="30" y1="24" x2="50" y2="24" stroke="#c2410c" stroke-width="2" stroke-linecap="round"/>
+          <line x1="30" y1="33" x2="50" y2="33" stroke="#c2410c" stroke-width="2" stroke-linecap="round"/>
+          <line x1="30" y1="42" x2="44" y2="42" stroke="#c2410c" stroke-width="2" stroke-linecap="round"/>
+          <!-- SKILL.md label -->
+          <rect x="24" y="52" width="32" height="14" rx="3" fill="#c2410c"/>
+          <text x="28" y="63" font-family="Caveat" font-weight="700" font-size="11" fill="white">SKILL.md</text>
+          <!-- Gear -->
+          <circle cx="68" cy="68" r="12" stroke="#e05a2b" stroke-width="2.5" fill="#fff3e0"/>
+          <circle cx="68" cy="68" r="5" stroke="#e05a2b" stroke-width="2" fill="#fff"/>
+          <line x1="68" y1="52" x2="68" y2="56" stroke="#e05a2b" stroke-width="3" stroke-linecap="round"/>
+          <line x1="68" y1="80" x2="68" y2="84" stroke="#e05a2b" stroke-width="3" stroke-linecap="round"/>
+          <line x1="52" y1="68" x2="56" y2="68" stroke="#e05a2b" stroke-width="3" stroke-linecap="round"/>
+          <line x1="80" y1="68" x2="84" y2="68" stroke="#e05a2b" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="layer-bracket"></div>
+      <div class="layer-content">
+        <div class="layer-badge">Capa 4 — Lo que haces tú</div>
+        <span class="layer-title">📄 Skills</span>
+        <span class="layer-desc">Archivos SKILL.md. Le enseñan a Claude a ejecutar una tarea concreta, paso a paso, con herramientas reales.</span>
+        <div class="skill-row">
+          <span class="skill-chip-sm">📬 telegram-notify</span>
+          <span class="skill-chip-sm">🔍 incident-analyzer</span>
+          <span class="skill-chip-sm">✅ follow-up-creator</span>
+          <span class="skill-chip-sm">📊 fathom-report</span>
+        </div>
+        <span class="layer-note">Sin skills, Claude improvisa. Con skills, ejecuta siempre igual.</span>
+      </div>
+      <div class="layer-connector"></div>
+    </div>
+
+    <!-- ══════════════════ LAYER 3 — INSTRUCCIONES ══════════════════ -->
+    <div class="layer l3">
+      <div class="layer-illo">
+        <!-- Person giving instructions -->
+        <svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Whiteboard/clipboard -->
+          <rect x="38" y="8" width="44" height="38" rx="4" stroke="#3b82f6" stroke-width="2.5" fill="#0c1a2e"/>
+          <line x1="46" y1="18" x2="74" y2="18" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+          <line x1="46" y1="25" x2="74" y2="25" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+          <line x1="46" y1="32" x2="62" y2="32" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+          <!-- Clipboard clip -->
+          <rect x="52" y="5" width="16" height="8" rx="3" stroke="#3b82f6" stroke-width="2" fill="#0c1a2e"/>
+          <!-- Person body -->
+          <ellipse cx="20" cy="18" rx="9" ry="10" stroke="#93c5fd" stroke-width="2.5" fill="#0c1a2e"/>
+          <line x1="20" y1="28" x2="20" y2="56" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Arm pointing at board -->
+          <line x1="20" y1="36" x2="40" y2="27" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Other arm -->
+          <line x1="20" y1="36" x2="8" y2="46" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Legs -->
+          <line x1="20" y1="56" x2="10" y2="76" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="20" y1="56" x2="30" y2="76" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="layer-bracket"></div>
+      <div class="layer-content">
+        <div class="layer-badge">Capa 3 — El contexto</div>
+        <span class="layer-title">📋 Instrucciones</span>
+        <span class="layer-desc">El system prompt del Proyecto. Le dices quién es, cómo actuar, qué tono usar y qué herramientas tiene disponibles.</span>
+        <div class="instr-row">
+          <span class="instr-chip">Rol y nombre</span>
+          <span class="instr-chip">Tono y estilo</span>
+          <span class="instr-chip">Qué skills usar</span>
+          <span class="instr-chip">Límites</span>
+        </div>
+        <span class="layer-note">Sin esto, Claude no sabe qué se espera de él en ese contexto.</span>
+      </div>
+      <div class="layer-connector"></div>
+    </div>
+
+    <!-- ══════════════════ LAYER 2 — MEMORIA ══════════════════ -->
+    <div class="layer l2">
+      <div class="layer-illo">
+        <!-- Brain with sparks -->
+        <svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Brain shape simplified -->
+          <path d="M45 20 C45 20 30 16 24 26 C18 36 22 46 28 50 C22 54 20 64 28 70 C34 74 40 70 45 66 C50 70 56 74 62 70 C70 64 68 54 62 50 C68 46 72 36 66 26 C60 16 45 20 45 20Z" stroke="#6d28d9" stroke-width="2.5" fill="#1e1b4b"/>
+          <!-- Brain divisions -->
+          <line x1="45" y1="22" x2="45" y2="64" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4 3"/>
+          <path d="M30 38 Q38 34 45 38 Q52 34 60 38" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M28 52 Q36 48 45 52 Q54 48 62 52" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <!-- Memory sparks / nodes -->
+          <circle cx="32" cy="30" r="4" fill="#7c3aed"/>
+          <circle cx="58" cy="30" r="4" fill="#7c3aed"/>
+          <circle cx="28" cy="58" r="3" fill="#6d28d9"/>
+          <circle cx="62" cy="58" r="3" fill="#6d28d9"/>
+          <circle cx="45" cy="44" r="5" fill="#4f46e5"/>
+          <!-- Connection lines between nodes -->
+          <line x1="32" y1="30" x2="45" y2="44" stroke="#7c3aed" stroke-width="1.5" opacity="0.6"/>
+          <line x1="58" y1="30" x2="45" y2="44" stroke="#7c3aed" stroke-width="1.5" opacity="0.6"/>
+          <line x1="28" y1="58" x2="45" y2="44" stroke="#7c3aed" stroke-width="1.5" opacity="0.6"/>
+          <line x1="62" y1="58" x2="45" y2="44" stroke="#7c3aed" stroke-width="1.5" opacity="0.6"/>
+          <!-- Stars/sparks outside -->
+          <text x="12" y="20" font-size="14" fill="#a78bfa">✦</text>
+          <text x="68" y="16" font-size="10" fill="#a78bfa">✦</text>
+          <text x="74" y="70" font-size="12" fill="#a78bfa">✦</text>
+          <text x="6" y="68" font-size="10" fill="#a78bfa">✦</text>
+        </svg>
+      </div>
+      <div class="layer-bracket"></div>
+      <div class="layer-content">
+        <div class="layer-badge">Capa 2 — Lo que sabe de ti</div>
+        <span class="layer-title">🧠 Memoria</span>
+        <span class="layer-desc">Lo que Claude recuerda entre conversaciones: tu nombre, tu empresa, tu contexto, tus preferencias de trabajo.</span>
+        <div class="instr-row" style="margin-top:10px;">
+          <span class="instr-chip" style="border-color:#6d28d9; background:#2d1b69; color:#c4b5fd;">Tu nombre y rol</span>
+          <span class="instr-chip" style="border-color:#6d28d9; background:#2d1b69; color:#c4b5fd;">Tu empresa</span>
+          <span class="instr-chip" style="border-color:#6d28d9; background:#2d1b69; color:#c4b5fd;">Tus proyectos</span>
+          <span class="instr-chip" style="border-color:#6d28d9; background:#2d1b69; color:#c4b5fd;">Cómo prefieres trabajar</span>
+        </div>
+        <span class="layer-note">Viene de tus conversaciones pasadas. Se actualiza sola.</span>
+      </div>
+      <div class="layer-connector"></div>
+    </div>
+
+    <!-- ══════════════════ LAYER 1 — BASE MODEL ══════════════════ -->
+    <div class="layer l1">
+      <div class="layer-illo">
+        <!-- Foundation / building blocks -->
+        <svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Stack of books/layers representing training -->
+          <rect x="10" y="66" width="70" height="14" rx="3" fill="#e05a2b" stroke="#fdfaf4" stroke-width="1.5"/>
+          <rect x="14" y="52" width="62" height="14" rx="3" fill="#c2410c" stroke="#fdfaf4" stroke-width="1.5"/>
+          <rect x="18" y="38" width="54" height="14" rx="3" fill="#991b1b" stroke="#fdfaf4" stroke-width="1.5"/>
+          <rect x="22" y="24" width="46" height="14" rx="3" fill="#7f1d1d" stroke="#fdfaf4" stroke-width="1.5"/>
+          <!-- Labels on layers -->
+          <text x="26" y="34" font-family="Caveat" font-size="10" font-weight="700" fill="#fca5a5">valores + ética</text>
+          <text x="20" y="48" font-family="Caveat" font-size="10" font-weight="700" fill="#fca5a5">conocimiento</text>
+          <text x="16" y="62" font-family="Caveat" font-size="10" font-weight="700" fill="#fca5a5">lenguaje + lógica</text>
+          <text x="12" y="76" font-family="Caveat" font-size="10" font-weight="700" fill="#fca5a5">razonamiento</text>
+          <!-- Stars on top -->
+          <text x="36" y="20" font-size="14" fill="#e05a2b">★</text>
+          <text x="50" y="16" font-size="10" fill="#e05a2b">★</text>
+          <text x="22" y="18" font-size="10" fill="#e05a2b">★</text>
+        </svg>
+      </div>
+      <div class="layer-bracket"></div>
+      <div class="layer-content" style="margin-bottom:0;">
+        <div class="layer-badge" style="background:#e05a2b; border-color:#e05a2b; color:#fff;">Capa 1 — La base de todo</div>
+        <span class="layer-title" style="color:#fdfaf4;">⚙️ Modelo Base</span>
+        <span class="layer-desc" style="color:#ccc;">El cerebro de Claude. Millones de horas de entrenamiento en lenguaje, lógica, razonamiento y valores. No lo controlas tú — lo hace Anthropic.</span>
+        <div class="instr-row" style="margin-top:10px;">
+          <span class="instr-chip" style="border-color:#e05a2b; background:#3d1010; color:#fca5a5;">Conocimiento general</span>
+          <span class="instr-chip" style="border-color:#e05a2b; background:#3d1010; color:#fca5a5;">Ética y valores</span>
+          <span class="instr-chip" style="border-color:#e05a2b; background:#3d1010; color:#fca5a5;">Razonamiento</span>
+        </div>
+        <span class="layer-note" style="color:#888;">Sin esto, nada de lo de arriba existe.</span>
+      </div>
+    </div>
+
+  </div><!-- /stack -->
+
+  <!-- SUMMARY -->
+  <div style="margin-top:36px; border: 3px solid #1a1a1a; border-radius:8px; padding:20px 24px; background:#fdfaf4; transform:rotate(-0.2deg);">
+    <span style="font-family:'Permanent Marker', cursive; font-size:19px; display:block; margin-bottom:10px;">💡 La regla de oro</span>
+    <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center; font-size:16px; font-weight:700; color:#333;">
+      <span>Capas bajas → no las tocas</span>
+      <span style="color:#ccc;">|</span>
+      <span>Capa 3 → tú la configuras</span>
+      <span style="color:#ccc;">|</span>
+      <span>Capa 4 → tú la construyes</span>
+      <span style="color:#ccc;">|</span>
+      <span>Capa 5 → tú la diseñas</span>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Cuanto más arriba trabajas, más potencia desbloqueas 🚀
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IEA Frameworks — ICO</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #f5f0e8;
+    font-family: 'Caveat', cursive;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* NAV */
+  nav {
+    border-bottom: 3px solid #1a1a1a;
+    background: #1a1a1a;
+    padding: 14px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 22px;
+    color: #fdfaf4;
+    letter-spacing: 1px;
+  }
+
+  .nav-logo span { color: #e05a2b; }
+
+  .nav-tag {
+    font-size: 14px;
+    color: #888;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 80px 48px 60px;
+    max-width: 960px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #999;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 56px;
+    color: #1a1a1a;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 span { color: #e05a2b; }
+
+  .hero-underline {
+    display: block;
+    width: 340px;
+    margin: 0 auto 20px;
+  }
+
+  .hero-desc {
+    font-size: 21px;
+    color: #555;
+    font-weight: 600;
+    max-width: 560px;
+    margin: 0 auto 48px;
+    line-height: 1.5;
+  }
+
+  /* Decorative hand-drawn doodles */
+  .doodle-tl {
+    position: absolute;
+    top: 40px;
+    left: 20px;
+    opacity: 0.25;
+  }
+
+  .doodle-tr {
+    position: absolute;
+    top: 30px;
+    right: 20px;
+    opacity: 0.25;
+  }
+
+  /* CARDS GRID */
+  .cards {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 48px 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+  }
+
+  .card {
+    background: #fdfaf4;
+    border: 3px solid #1a1a1a;
+    border-radius: 8px;
+    padding: 32px 28px 28px;
+    box-shadow: 6px 6px 0 #1a1a1a;
+    text-decoration: none;
+    display: block;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    position: relative;
+    transform: rotate(-0.3deg);
+  }
+
+  .card:nth-child(2) { transform: rotate(0.4deg); }
+  .card:nth-child(3) { transform: rotate(-0.2deg); }
+
+  .card:hover {
+    transform: translate(-3px, -3px) rotate(0deg) !important;
+    box-shadow: 9px 9px 0 #1a1a1a;
+  }
+
+  .card-number {
+    position: absolute;
+    top: -16px;
+    left: 20px;
+    width: 32px;
+    height: 32px;
+    border: 3px solid #1a1a1a;
+    border-radius: 50%;
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 16px;
+    color: #fdfaf4;
+  }
+
+  .card-illo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 24px;
+    color: #1a1a1a;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .card-desc {
+    font-size: 16px;
+    color: #555;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+
+  .card-tag {
+    display: inline-block;
+    border: 2px solid #1a1a1a;
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #1a1a1a;
+  }
+
+  /* Card accent colors */
+  .card-orange { border-color: #e05a2b; box-shadow: 6px 6px 0 #e05a2b; }
+  .card-orange:hover { box-shadow: 9px 9px 0 #e05a2b; }
+  .card-orange .card-number { background: #e05a2b; border-color: #e05a2b; }
+  .card-orange .card-title { color: #c2410c; }
+  .card-orange .card-tag { border-color: #e05a2b; color: #e05a2b; }
+
+  .card-purple { border-color: #6d28d9; box-shadow: 6px 6px 0 #6d28d9; }
+  .card-purple:hover { box-shadow: 9px 9px 0 #6d28d9; }
+  .card-purple .card-number { background: #6d28d9; border-color: #6d28d9; }
+  .card-purple .card-title { color: #6d28d9; }
+  .card-purple .card-tag { border-color: #6d28d9; color: #6d28d9; }
+
+  .card-dark { border-color: #1a1a1a; }
+  .card-dark .card-title { color: #1a1a1a; }
+
+  /* BOTTOM STRIP */
+  .strip {
+    background: #1a1a1a;
+    border-top: 3px solid #1a1a1a;
+    padding: 24px 48px;
+    text-align: center;
+  }
+
+  .strip p {
+    font-size: 16px;
+    color: #666;
+    font-weight: 600;
+  }
+
+  .strip p span { color: #e05a2b; font-weight: 700; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">IEA <span>Frameworks</span></span>
+  <span class="nav-tag">Instituto de Comunicación</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+
+  <!-- Doodles -->
+  <svg class="doodle-tl" width="80" height="80" viewBox="0 0 80 80" fill="none">
+    <path d="M10 70 Q40 10 70 40" stroke="#1a1a1a" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round" fill="none"/>
+    <circle cx="70" cy="40" r="5" fill="#e05a2b"/>
+    <circle cx="10" cy="70" r="4" fill="#1a1a1a"/>
+  </svg>
+
+  <svg class="doodle-tr" width="90" height="60" viewBox="0 0 90 60" fill="none">
+    <path d="M10 10 L80 10 L80 50 L10 50 Z" stroke="#1a1a1a" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+    <text x="22" y="36" font-family="Caveat" font-size="18" font-weight="700" fill="#1a1a1a">IA × ICO</text>
+  </svg>
+
+  <span class="hero-eyebrow">Recursos internos del equipo</span>
+  <h1>Automatiza con<br><span>Inteligencia Artificial</span></h1>
+
+  <svg class="hero-underline" viewBox="0 0 340 14" fill="none">
+    <path d="M4 10 C50 3, 110 13, 170 7 C230 1, 290 12, 336 8" stroke="#e05a2b" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </svg>
+
+  <p class="hero-desc">Todo lo que necesitas para construir skills, agentes y automatizaciones con Claude. Sin código. Sin complicaciones.</p>
+
+  <!-- Arrow down doodle -->
+  <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+    <line x1="20" y1="4" x2="20" y2="32" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+    <polyline points="10,24 20,34 30,24" stroke="#ccc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </svg>
+
+</div>
+
+<!-- CARDS -->
+<div class="cards">
+
+  <!-- Card 1 — Skill Framework -->
+  <a class="card card-orange" href="/skill-framework">
+    <div class="card-number">1</div>
+    <div class="card-illo">
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+        <rect x="16" y="8" width="36" height="48" rx="4" stroke="#c2410c" stroke-width="2.5" fill="#fff3e0"/>
+        <line x1="24" y1="22" x2="44" y2="22" stroke="#c2410c" stroke-width="2" stroke-linecap="round"/>
+        <line x1="24" y1="30" x2="44" y2="30" stroke="#c2410c" stroke-width="2" stroke-linecap="round"/>
+        <line x1="24" y1="38" x2="36" y2="38" stroke="#c2410c" stroke-width="2" stroke-linecap="round"/>
+        <rect x="18" y="46" width="32" height="12" rx="3" fill="#c2410c"/>
+        <text x="22" y="56" font-family="Caveat" font-size="10" font-weight="700" fill="white">SKILL.md</text>
+        <circle cx="60" cy="58" r="14" stroke="#e05a2b" stroke-width="2.5" fill="#fff3e0"/>
+        <circle cx="60" cy="58" r="6" stroke="#e05a2b" stroke-width="2" fill="#fff"/>
+        <line x1="60" y1="40" x2="60" y2="44" stroke="#e05a2b" stroke-width="3" stroke-linecap="round"/>
+        <line x1="60" y1="72" x2="60" y2="76" stroke="#e05a2b" stroke-width="3" stroke-linecap="round"/>
+        <line x1="42" y1="58" x2="46" y2="58" stroke="#e05a2b" stroke-width="3" stroke-linecap="round"/>
+        <line x1="74" y1="58" x2="78" y2="58" stroke="#e05a2b" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="card-title">Skill Framework</span>
+    <p class="card-desc">Cómo convertir cualquier tarea repetitiva en una skill que Claude ejecuta por ti.</p>
+    <span class="card-tag">6 pasos →</span>
+  </a>
+
+  <!-- Card 2 — Agent Framework -->
+  <a class="card card-purple" href="/agent-framework">
+    <div class="card-number">2</div>
+    <div class="card-illo">
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+        <rect x="22" y="6" width="36" height="24" rx="4" stroke="#6d28d9" stroke-width="2.5" fill="#f5f3ff"/>
+        <circle cx="32" cy="18" r="5" fill="#6d28d9"/>
+        <circle cx="48" cy="18" r="5" fill="#6d28d9"/>
+        <path d="M30 24 Q40 28 50 24" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <line x1="40" y1="6" x2="40" y2="2" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="40" cy="2" r="2" fill="#6d28d9"/>
+        <rect x="18" y="32" width="44" height="28" rx="4" stroke="#6d28d9" stroke-width="2.5" fill="#f5f3ff"/>
+        <rect x="6" y="34" width="12" height="18" rx="4" stroke="#6d28d9" stroke-width="2" fill="#f5f3ff"/>
+        <rect x="62" y="34" width="12" height="18" rx="4" stroke="#6d28d9" stroke-width="2" fill="#f5f3ff"/>
+        <rect x="28" y="60" width="10" height="12" rx="3" stroke="#6d28d9" stroke-width="2" fill="#f5f3ff"/>
+        <rect x="42" y="60" width="10" height="12" rx="3" stroke="#6d28d9" stroke-width="2" fill="#f5f3ff"/>
+        <circle cx="40" cy="46" r="8" stroke="#6d28d9" stroke-width="2" fill="#fff"/>
+        <line x1="40" y1="41" x2="40" y2="46" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="40" y1="46" x2="44" y2="48" stroke="#6d28d9" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="card-title">Agent Framework</span>
+    <p class="card-desc">Cómo combinar varias skills en un agente que trabaja solo, programado, sin que lo toques.</p>
+    <span class="card-tag">5 pasos →</span>
+  </a>
+
+  <!-- Card 3 — Claude Hierarchy -->
+  <a class="card card-dark" href="/claude-hierarchy">
+    <div class="card-number">3</div>
+    <div class="card-illo">
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+        <rect x="8" y="62" width="64" height="12" rx="3" fill="#e05a2b"/>
+        <rect x="12" y="50" width="56" height="12" rx="3" fill="#c2410c"/>
+        <rect x="16" y="38" width="48" height="12" rx="3" fill="#1e1b4b"/>
+        <rect x="20" y="26" width="40" height="12" rx="3" fill="#0c1a2e"/>
+        <rect x="24" y="14" width="32" height="12" rx="3" fill="#16a34a"/>
+        <text x="28" y="23" font-family="Caveat" font-size="9" font-weight="700" fill="white">AGENTE</text>
+        <text x="25" y="35" font-family="Caveat" font-size="9" font-weight="700" fill="#93c5fd">INSTRUC.</text>
+        <text x="22" y="47" font-family="Caveat" font-size="9" font-weight="700" fill="#c4b5fd">MEMORIA</text>
+        <text x="18" y="59" font-family="Caveat" font-size="9" font-weight="700" fill="#fca5a5">SKILLS</text>
+        <text x="12" y="71" font-family="Caveat" font-size="9" font-weight="700" fill="white">MODELO BASE</text>
+      </svg>
+    </div>
+    <span class="card-title">Jerarquía Claude</span>
+    <p class="card-desc">Las 5 capas de cómo funciona Claude por dentro: qué controlas tú y qué no.</p>
+    <span class="card-tag">5 capas →</span>
+  </a>
+
+</div>
+
+<!-- STRIP -->
+<div class="strip">
+  <p>Construido para el equipo de <span>Instituto de Comunicación</span> · Actualizado continuamente</p>
+</div>
+
+</body>
+</html>
