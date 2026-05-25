@@ -2,6 +2,7 @@
   "rewrites": [
     { "source": "/skill-framework", "destination": "/skill-framework.html" },
     { "source": "/agent-framework", "destination": "/agent-framework.html" },
-    { "source": "/claude-hierarchy", "destination": "/claude-hierarchy.html" }
+    { "source": "/claude-hierarchy", "destination": "/claude-hierarchy.html" },
+    { "source": "/finance-dashboard", "destination": "/finance-dashboard.html" }
   ]
 }
